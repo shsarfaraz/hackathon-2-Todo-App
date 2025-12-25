@@ -7,6 +7,7 @@ Build a simple CLI todo application that stores tasks in memory, using Claude Co
 ### In Scope
 - Console-based todo application with in-memory storage
 - 5 core todo operations: add, delete, update, view, mark complete/incomplete
+- Enhanced features: search tasks, filter by status, export to JSON
 - Simple, user-friendly command-line interface
 - Clean Python code following Python 3.13+ standards
 - Project structure using UV package manager
@@ -89,6 +90,30 @@ Build a simple CLI todo application that stores tasks in memory, using Claude Co
 - Prompts guide the user through operations
 - Error messages are informative and actionable
 - The interface is intuitive for first-time users
+
+### FR-7: Search Tasks
+**Requirement**: The system shall allow users to search tasks by title or description.
+**Acceptance Criteria**:
+- User can enter a search term to find matching tasks
+- System searches both task titles and descriptions
+- System displays all tasks containing the search term
+- System handles empty search terms appropriately
+
+### FR-8: Filter Tasks by Status
+**Requirement**: The system shall allow users to view tasks filtered by completion status.
+**Acceptance Criteria**:
+- User can choose to view only completed tasks
+- User can choose to view only pending tasks
+- System displays tasks matching the selected status
+- System handles empty filtered results appropriately
+
+### FR-9: Export Tasks
+**Requirement**: The system shall allow users to export tasks to a JSON file.
+**Acceptance Criteria**:
+- User can export all tasks to a JSON file
+- Exported file contains all task details (ID, title, description, status, timestamps)
+- System provides option to specify export filename
+- System provides feedback confirming successful export
 
 ## Non-Functional Requirements
 

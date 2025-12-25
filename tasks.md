@@ -189,6 +189,63 @@ A simple CLI todo application that stores tasks in memory, using Claude Code and
 
 ---
 
+## Phase 11: [US7] Search Tasks Functionality
+
+**Story Goal**: Users can search tasks by title or description
+
+**Independent Test Criteria**:
+- User can enter a search term to find matching tasks
+- System searches both task titles and descriptions
+- System displays all tasks containing the search term
+- System handles empty search terms appropriately
+
+- [X] T071 [US7] Implement search_tasks method in TodoManager class
+- [X] T072 [P] [US7] Create search_tasks functionality in CLI module
+- [X] T073 [P] [US7] Update main menu to include Search Tasks option
+- [X] T074 [US7] Add input validation for search terms
+- [X] T075 [US7] Implement search result display formatting
+- [X] T076 [US7] Handle empty search results appropriately
+
+---
+
+## Phase 12: [US8] Filter Tasks by Status Functionality
+
+**Story Goal**: Users can view tasks filtered by completion status
+
+**Independent Test Criteria**:
+- User can choose to view only completed tasks
+- User can choose to view only pending tasks
+- System displays tasks matching the selected status
+- System handles empty filtered results appropriately
+
+- [X] T077 [US8] Implement get_tasks_by_status method in TodoManager class
+- [X] T078 [P] [US8] Create view_tasks_by_status functionality in CLI module
+- [X] T079 [P] [US8] Update main menu to include View Tasks by Status option
+- [X] T080 [US8] Add status selection prompts and validation
+- [X] T081 [US8] Implement filtered task display formatting
+- [X] T082 [US8] Handle empty filtered results appropriately
+
+---
+
+## Phase 13: [US9] Export Tasks Functionality
+
+**Story Goal**: Users can export tasks to a JSON file
+
+**Independent Test Criteria**:
+- User can export all tasks to a JSON file
+- Exported file contains all task details (ID, title, description, status, timestamps)
+- System provides option to specify export filename
+- System provides feedback confirming successful export
+
+- [X] T083 [US9] Create export_tasks functionality in CLI module
+- [X] T084 [P] [US9] Update main menu to include Export Tasks option
+- [X] T085 [US9] Add filename input and validation for export
+- [X] T086 [US9] Implement JSON serialization of task data
+- [X] T087 [US9] Handle file writing errors appropriately
+- [X] T088 [US9] Provide feedback for successful/failed exports
+
+---
+
 ## MVP Scope
 The MVP (Minimum Viable Product) includes:
 - [US1] Add Task functionality (T013-T019)

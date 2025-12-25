@@ -165,15 +165,47 @@ Based on the project constitution, all implementations must adhere to the follow
 - [X] T069 Create usage examples in documentation
 - [X] T070 Final integration testing of all features
 
+## Phase 10: [US7] Search Tasks Functionality
+
+### 10.1 Core Implementation (T071-T076)
+- [X] T071 [US7] Implement search_tasks method in TodoManager class
+- [X] T072 [P] [US7] Create search_tasks functionality in CLI module
+- [X] T073 [P] [US7] Update main menu to include Search Tasks option
+- [X] T074 [US7] Add input validation for search terms
+- [X] T075 [US7] Implement search result display formatting
+- [X] T076 [US7] Handle empty search results appropriately
+
+## Phase 11: [US8] Filter Tasks by Status Functionality
+
+### 11.1 Core Implementation (T077-T082)
+- [X] T077 [US8] Implement get_tasks_by_status method in TodoManager class
+- [X] T078 [P] [US8] Create view_tasks_by_status functionality in CLI module
+- [X] T079 [P] [US8] Update main menu to include View Tasks by Status option
+- [X] T080 [US8] Add status selection prompts and validation
+- [X] T081 [US8] Implement filtered task display formatting
+- [X] T082 [US8] Handle empty filtered results appropriately
+
+## Phase 12: [US9] Export Tasks Functionality
+
+### 12.1 Core Implementation (T083-T088)
+- [X] T083 [US9] Create export_tasks functionality in CLI module
+- [X] T084 [P] [US9] Update main menu to include Export Tasks option
+- [X] T085 [US9] Add filename input and validation for export
+- [X] T086 [US9] Implement JSON serialization of task data
+- [X] T087 [US9] Handle file writing errors appropriately
+- [X] T088 [US9] Provide feedback for successful/failed exports
+
 ## Dependencies
 - [X] All foundational components must be implemented before user story features
 - [X] View functionality required before Delete/Update (to see what can be modified)
 - [X] Core models and business logic required before CLI implementation
+- [X] View functionality required before Search/Filter (to have tasks to search/filter)
 
 ## Parallel Execution Opportunities
 - [X] Models and business logic can be developed in parallel
 - [X] Individual user stories can be tested independently
 - [X] Documentation can be created alongside feature development
+- [X] Enhanced features (search, filter, export) can be developed in parallel after core functionality
 
 ## MVP Scope
 The MVP (Minimum Viable Product) includes:
@@ -183,6 +215,13 @@ The MVP (Minimum Viable Product) includes:
 
 This provides the core functionality to add and view tasks, which forms the foundation for the other features.
 
+## Enhanced Scope
+The enhanced version includes additional functionality:
+- [X] [US7] Search Tasks functionality
+- [X] [US8] Filter Tasks by Status functionality
+- [X] [US9] Export Tasks to JSON functionality
+- [X] Enhanced CLI with 10 menu options
+
 ## Quality Assurance Checklist
 - [X] All code follows PEP 8 standards
 - [X] Functions have proper docstrings
@@ -190,5 +229,7 @@ This provides the core functionality to add and view tasks, which forms the foun
 - [X] Error handling is implemented throughout
 - [X] User input is validated
 - [X] Tests cover all core functionality
+- [X] Tests cover enhanced functionality (search, filter, export)
 - [X] Performance meets requirements (under 100ms operations)
 - [X] User interface is intuitive and user-friendly
+- [X] New features are well documented with examples
