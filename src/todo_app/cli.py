@@ -5,6 +5,7 @@ This module handles user interaction through the console,
 providing menus and input processing for all todo operations.
 """
 
+import json
 from typing import Optional
 from .todo_manager import TodoManager
 
@@ -29,11 +30,14 @@ class TodoCLI:
         print("="*50)
         print("1. Add Task")
         print("2. View All Tasks")
-        print("3. Update Task")
-        print("4. Delete Task")
-        print("5. Mark Task Complete")
-        print("6. Mark Task Incomplete")
-        print("7. Exit")
+        print("3. View Tasks by Status")
+        print("4. Search Tasks")
+        print("5. Update Task")
+        print("6. Delete Task")
+        print("7. Mark Task Complete")
+        print("8. Mark Task Incomplete")
+        print("9. Export Tasks")
+        print("10. Exit")
         print("="*50)
 
     def get_user_choice(self) -> str:
@@ -44,11 +48,11 @@ class TodoCLI:
             The user's menu choice as a string
         """
         while True:
-            choice = input("Enter your choice (1-7): ").strip()
-            if choice in ['1', '2', '3', '4', '5', '6', '7']:
+            choice = input("Enter your choice (1-10): ").strip()
+            if choice in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']:
                 return choice
             else:
-                print("Invalid choice. Please enter a number between 1 and 7.")
+                print("Invalid choice. Please enter a number between 1 and 10.")
 
     def add_task(self) -> None:
         """Handle the add task operation."""
@@ -77,6 +81,61 @@ class TodoCLI:
 
         # Display all tasks with status indicators
         for task in tasks:
+            status_indicator = "X" if task.completed else " "
+            completion_text = "COMPLETED" if task.completed else "PENDING"
+            print(f"[{status_indicator}] ID: {task.id} | {task.title}")
+            print(f"    Description: {task.description}")
+            print(f"    Status: {completion_text}")
+            print("-" * 40)
+
+    def view_tasks_by_status(self) -> None:
+        """Handle the view tasks by status operation."""
+        print("\n--- View Tasks by Status ---")
+        print("1. View Completed Tasks")
+        print("2. View Pending Tasks")
+
+        while True:
+            status_choice = input("Enter your choice (1-2): ").strip()
+            if status_choice in ['1', '2']:
+                break
+            else:
+                print("Invalid choice. Please enter 1 or 2.")
+
+        if status_choice == '1':
+            filtered_tasks = self.manager.get_tasks_by_status(completed=True)
+            status_name = "COMPLETED"
+        else:
+            filtered_tasks = self.manager.get_tasks_by_status(completed=False)
+            status_name = "PENDING"
+
+        if not filtered_tasks:
+            print(f"No {status_name.lower()} tasks found!")
+            return
+
+        print(f"\n--- {status_name} Tasks ---")
+        for task in filtered_tasks:
+            status_indicator = "X" if task.completed else " "
+            print(f"[{status_indicator}] ID: {task.id} | {task.title}")
+            print(f"    Description: {task.description}")
+            print("-" * 40)
+
+    def search_tasks(self) -> None:
+        """Handle the search tasks operation."""
+        print("\n--- Search Tasks ---")
+        query = input("Enter search term: ").strip()
+
+        if not query:
+            print("Search term cannot be empty.")
+            return
+
+        matching_tasks = self.manager.search_tasks(query)
+
+        if not matching_tasks:
+            print("No tasks found matching your search.")
+            return
+
+        print(f"\n--- Search Results for '{query}' ---")
+        for task in matching_tasks:
             status_indicator = "X" if task.completed else " "
             completion_text = "COMPLETED" if task.completed else "PENDING"
             print(f"[{status_indicator}] ID: {task.id} | {task.title}")
@@ -151,6 +210,39 @@ class TodoCLI:
         else:
             print("Deletion cancelled.")
 
+    def export_tasks(self) -> None:
+        """Handle the export tasks operation."""
+        print("\n--- Export Tasks ---")
+        tasks = self.manager.get_all_tasks()
+
+        if not tasks:
+            print("No tasks to export.")
+            return
+
+        filename = input("Enter filename to export to (default: tasks.json): ").strip()
+        if not filename:
+            filename = "tasks.json"
+
+        # Convert tasks to dictionary format for JSON serialization
+        tasks_data = []
+        for task in tasks:
+            task_dict = {
+                "id": task.id,
+                "title": task.title,
+                "description": task.description,
+                "completed": task.completed,
+                "created_at": task.created_at.isoformat() if task.created_at else None,
+                "updated_at": task.updated_at.isoformat() if task.updated_at else None
+            }
+            tasks_data.append(task_dict)
+
+        try:
+            with open(filename, 'w') as f:
+                json.dump(tasks_data, f, indent=2)
+            print(f"✓ Tasks exported successfully to {filename}!")
+        except Exception as e:
+            print(f"Error exporting tasks: {e}")
+
     def mark_task_complete(self) -> None:
         """Handle marking a task as complete."""
         print("\n--- Mark Task Complete ---")
@@ -208,14 +300,20 @@ class TodoCLI:
             elif choice == '2':
                 self.view_tasks()
             elif choice == '3':
-                self.update_task()
+                self.view_tasks_by_status()
             elif choice == '4':
-                self.delete_task()
+                self.search_tasks()
             elif choice == '5':
-                self.mark_task_complete()
+                self.update_task()
             elif choice == '6':
-                self.mark_task_incomplete()
+                self.delete_task()
             elif choice == '7':
+                self.mark_task_complete()
+            elif choice == '8':
+                self.mark_task_incomplete()
+            elif choice == '9':
+                self.export_tasks()
+            elif choice == '10':
                 print("\nThank you for using Todo Evolution!")
                 print("Your tasks will be lost when the application closes.")
                 self.running = False

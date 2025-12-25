@@ -142,3 +142,34 @@ class TodoManager:
             The next available task ID
         """
         return self._next_id
+
+    def get_tasks_by_status(self, completed: bool) -> List[Task]:
+        """
+        Get tasks filtered by completion status.
+
+        Args:
+            completed: True to get completed tasks, False to get pending tasks
+
+        Returns:
+            A list of Task objects matching the status
+        """
+        return [task for task in self._tasks.values() if task.completed == completed]
+
+    def search_tasks(self, query: str) -> List[Task]:
+        """
+        Search tasks by title or description.
+
+        Args:
+            query: Search term to look for in task titles and descriptions
+
+        Returns:
+            A list of Task objects matching the search query
+        """
+        query_lower = query.lower()
+        matching_tasks = []
+
+        for task in self._tasks.values():
+            if query_lower in task.title.lower() or query_lower in task.description.lower():
+                matching_tasks.append(task)
+
+        return matching_tasks

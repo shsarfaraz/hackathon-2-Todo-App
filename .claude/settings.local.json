@@ -8,7 +8,9 @@
       "Bash(python -c \"from src.todo_app.main import main; main\\(\\)\")",
       "Skill(sp.analyze)",
       "Bash(bash -c '.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks')",
-      "Bash(python -m src.todo_app)"
+      "Bash(python -m src.todo_app)",
+      "Bash(uv run python -m src.todo_app)",
+      "Bash(python test_cli_enhancements.py)"
     ]
   }
 }
